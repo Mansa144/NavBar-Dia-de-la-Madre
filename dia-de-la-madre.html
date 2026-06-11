@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dia de la Madre</title>
+    <link rel="stylesheet" href="styles-diadelamadre.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="nav">
+        <a href="../suenosimple/index.html" class="logo" id="titulo-navbar"
+          >SueñoSimple</a
+        >
+        <a href="https://wa.me/5491100000000" class="btn-ws">
+          <span>💬</span> Consultar por WhatsApp</a
+        >
+      </nav>
+    </header>
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">🔥 Ofertas Destacadas</h2>
+        <p class="section-subtitle">
+          Aprovechá nuestros productos más elegidos con precios especiales
+        </p>
+      </div>
+      <div class="collection-grid">
+        <div class="item-card">
+          <div class="item-img variant-a">&#10048;</div>
+          <div class="item-info">
+            <h3>Perfume Floral Deluxe</h3>
+            <p class="item-desc">
+              Una fragancia suave y elegante para acompañarla todos los días.
+              Notas de jazmín, rosa y vainilla. Duración prolongada.
+            </p>
+            <div class="item-price">$24.990</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-img variant-b">&#10048;</div>
+          <div class="item-info">
+            <h3>Set Spa Relax</h3>
+            <p class="item-desc">
+              Un momento de descanso y cuidado pensado solo para ella. Incluye
+              sales de baño, vela aromática y crema hidratante.
+            </p>
+            <div class="item-price">$19.990</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-img variant-c">&#10048;</div>
+          <div class="item-info">
+            <h3>Bolso Cuero Premium</h3>
+            <p class="item-desc">
+              Práctico, elegante y perfecto para cualquier ocasión. Material
+              resistente, múltiples compartimentos.
+            </p>
+            <div class="item-price">$59.990</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-img variant-d">&#10048;</div>
+          <div class="item-info">
+            <h3>Reloj Minimalista</h3>
+            <p class="item-desc">
+              Un detalle sofisticado que combina con todo. Diseño moderno,
+              correa ajustable y acabado metálico.
+            </p>
+            <div class="item-price">$39.990</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="contenedor-formulario">
+      <form action="" class="formulario" id="form-promo">
+        <h2 class="formulario__titulo">Promoción Día de la Madre</h2>
+
+        <div class="formulario__grupo">
+          <div class="formulario__fila">
+            <label for="nombre" class="formulario__label">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              class="formulario__input"
+              placeholder="Escriba su nombre"
+            />
+          </div>
+          <span id="error-nombre" class="formulario__error"></span>
+        </div>
+
+        <div class="formulario__grupo">
+          <div class="formulario__fila">
+            <label for="mail" class="formulario__label">Mail</label>
+            <input
+              type="email"
+              id="mail"
+              class="formulario__input"
+              placeholder="ejemplo@mail.com"
+            />
+          </div>
+          <span id="error-mail" class="formulario__error"></span>
+        </div>
+
+        <div class="formulario__grupo">
+          <div class="formulario__fila">
+            <label for="telefono" class="formulario__label">Teléfono</label>
+            <div class="input-wrapper">
+              <select id="prefijo" class="formulario__select">
+                <option value="" disabled selected>País</option>
+                <option value="+54">AR +54</option>
+                <option value="+34">ES +34</option>
+                <option value="+56">CL +56</option>
+                <option value="+51">PE +51</option>
+                <option value="+57">CO +57</option>
+                <option value="+593">EC +593</option>
+                <option value="+58">VE +58</option>
+                <option value="+598">UY +598</option>
+                <option value="+55">BR +55</option>
+              </select>
+              <input
+                type="tel"
+                id="telefono"
+                class="formulario__input"
+                placeholder="Número"
+                disabled
+              />
+            </div>
+          </div>
+          <span id="error-tel" class="formulario__error"></span>
+        </div>
+
+        <button type="submit" class="formulario__btn">Enviar</button>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("form-promo");
+      const inputs = {
+        nombre: {
+          el: document.getElementById("nombre"),
+          err: document.getElementById("error-nombre"),
+          regex: /^[a-zA-ZÀ-ÿ\s]{3,40}$/,
+          msg: "Mínimo 3 letras, sin números.",
+        },
+        mail: {
+          el: document.getElementById("mail"),
+          err: document.getElementById("error-mail"),
+          regex: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+          msg: "Mail inválido.",
+        },
+        tel: {
+          el: document.getElementById("telefono"),
+          err: document.getElementById("error-tel"),
+          regex: /^[0-9]{7,15}$/,
+          msg: "Entre 7 y 15 números.",
+        },
+      };
+
+      const selectPrefijo = document.getElementById("prefijo");
+
+      selectPrefijo.addEventListener("change", () => {
+        if (selectPrefijo.value !== "") {
+          inputs.tel.el.disabled = false;
+          inputs.tel.el.focus();
+        }
+      });
+
+      const validar = (key) => {
+        const campo = inputs[key];
+        const valor = campo.el.value.trim();
+
+        if (valor === "") {
+          campo.el.style.border = "2px solid #d31010f6";
+          campo.err.textContent = "Este campo es obligatorio.";
+          return false;
+        } else if (!campo.regex.test(valor)) {
+          campo.el.style.border = "2px solid #d31010f6";
+          campo.err.textContent = campo.msg;
+          return false;
+        } else {
+          campo.el.style.border = "2px solid #1e881eb9";
+          campo.err.textContent = "";
+          return true;
+        }
+      };
+
+      Object.keys(inputs).forEach((key) => {
+        inputs[key].el.addEventListener("input", () => validar(key));
+      });
+
+      form.addEventListener("submit", (e) => {
+        let esValido = true;
+
+        // Validamos todos los campos uno por uno
+        Object.keys(inputs).forEach((key) => {
+          if (!validar(key)) {
+            esValido = false;
+          }
+        });
+
+        if (!esValido) {
+          e.preventDefault();
+          alert("Por favor, revisa los errores antes de enviar.");
+        } else {
+          alert("¡Formulario enviado con éxito!");
+        }
+      });
+    </script>
+  </body>
+</html>
